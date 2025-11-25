@@ -47,13 +47,17 @@ pipeline {
         }
         /* stage('Sonar Scan') {
             environment {
-                scannerHome = tool 'sonar-7.2'
+                scannerHome = tool 'sonar-7.2'  //Loads sonar scanner that we installed in jenkins 
+                                                // and assigns to scannaerHome varibale
             }
             steps {
                 script {
                    // Sonar Server envrionment
+                   //This injects sonar cube server environment variables like HOST URL and auth token
+                   // Links Jenkins to correct sonar cube server
                    withSonarQubeEnv(installationName: 'sonar-7.2') {
-                         sh "${scannerHome}/bin/sonar-scanner"
+                         sh "${scannerHome}/bin/sonar-scanner"  //This reads .properties and sends code to sonarcube
+                                                                // triggers the code quality analysis and sends to sonarcube dashboard
                    }
                 }
             }
@@ -148,7 +152,7 @@ pipeline {
         }
         stage('Trigger Deploy') {
             when{
-                expression { params.deploy }
+                expression { params.deploy }  //this will becomes true when devs manually trigger the build for deployment
             }
             steps {
                 script {
